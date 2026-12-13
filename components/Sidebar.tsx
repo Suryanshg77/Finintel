@@ -44,9 +44,14 @@ export default function Sidebar({
               fi
             </div>
             <div>
-              <span className="font-semibold tracking-tight text-white text-base">
-                finintel
-              </span>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-semibold tracking-tight text-white text-base uppercase">
+                  FININTEL
+                </span>
+                <span className="text-[10px] font-normal text-slate-400">
+                  - by Suryansh
+                </span>
+              </div>
               <span className="block text-[10px] text-slate-500 tracking-wider uppercase">
                 Evidence Engine
               </span>
