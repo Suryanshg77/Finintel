@@ -30,17 +30,30 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
     name: "Reliance Industries Limited",
     sector: "Energy, Retail & Digital Services (NSE/BSE)",
     cik: "INE002A01018",
+    basis: "Consolidated",
+    verificationTier: "AUDITED_ANNUAL_REPORT",
     currency: "INR",
     unitLabel: "Crores",
+    lineItems: {
+      grossRevenue: "Value of sales and services (Gross)",
+      revenue: "Revenue from operations",
+      ebitda: "EBITDA (Operating profit + D&A + Other income)",
+      consolidatedProfit: "Profit for the year (Consolidated)",
+      ownerProfit: "Profit attributable to owners of the Company",
+      receivables: "Trade receivables (Current, closing balance)",
+      inventory: "Inventories (Closing balance)"
+    },
     financials: [
       {
         year: 2021,
+        grossRevenue: 539238,
         revenue: 466924,
         cogs: 319540,
         grossProfit: 147384,
         operatingIncome: 54120,
+        consolidatedNetProfit: 53739,
         netIncome: 49128,
-        ebitda: 80737,
+        ebitda: 97580,
         totalAssets: 1320065,
         totalDebt: 251811,
         shareholdersEquity: 700172,
@@ -53,12 +66,14 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
       },
       {
         year: 2022,
+        grossRevenue: 792756,
         revenue: 699962,
         cogs: 503810,
         grossProfit: 196152,
         operatingIncome: 80615,
+        consolidatedNetProfit: 67845,
         netIncome: 60705,
-        ebitda: 110460,
+        ebitda: 125687,
         totalAssets: 1499665,
         totalDebt: 266305,
         shareholdersEquity: 779485,
@@ -71,12 +86,14 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
       },
       {
         year: 2023,
+        grossRevenue: 974864,
         revenue: 877835,
         cogs: 638920,
         grossProfit: 238915,
         operatingIncome: 101910,
+        consolidatedNetProfit: 73670,
         netIncome: 66702,
-        ebitda: 142162,
+        ebitda: 153920,
         totalAssets: 1607431,
         totalDebt: 313966,
         shareholdersEquity: 715872,
@@ -89,12 +106,14 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
       },
       {
         year: 2024,
+        grossRevenue: 1000122,
         revenue: 901064,
         cogs: 632410,
         grossProfit: 268654,
         operatingIncome: 111420,
+        consolidatedNetProfit: 79020,
         netIncome: 69621,
-        ebitda: 162233,
+        ebitda: 178677,
         totalAssets: 1755986,
         totalDebt: 324622,
         shareholdersEquity: 793481,
@@ -107,12 +126,14 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
       },
       {
         year: 2025,
-        revenue: 964693,
-        cogs: 676510,
-        grossProfit: 288183,
-        operatingIncome: 116840,
+        grossRevenue: 1071174,
+        revenue: 980136,
+        cogs: 688420,
+        grossProfit: 291716,
+        operatingIncome: 118910,
+        consolidatedNetProfit: 81309,
         netIncome: 69648,
-        ebitda: 169976,
+        ebitda: 183422,
         totalAssets: 1950120,
         totalDebt: 347530,
         shareholdersEquity: 843200,
@@ -157,7 +178,7 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
       {
         title: "Capital Expenditure Intensity & Debt Service",
         detail:
-          "Continued capex across 5G network densification, retail store rollouts, and new energy gigafactories keeps gross debt elevated at ₹3,47,530 Cr.",
+          "Continued capex across 5G network densification, retail store rollouts, and new energy gigafactories keeps gross debt at ₹3,47,530 Cr.",
         doc: "RIL_AR_FY2025.pdf",
         page: "p. 115"
       }
@@ -183,8 +204,18 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
     name: "Tata Consultancy Services Limited",
     sector: "IT Services & Consulting (NSE/BSE)",
     cik: "INE467B01029",
+    basis: "Consolidated",
+    verificationTier: "AUDITED_ANNUAL_REPORT",
     currency: "INR",
     unitLabel: "Crores",
+    lineItems: {
+      revenue: "Revenue from operations",
+      ebitda: "EBITDA (Operating profit + D&A)",
+      consolidatedProfit: "Profit for the year (Consolidated)",
+      ownerProfit: "Profit attributable to shareholders of the Company",
+      receivables: "Trade receivables (Billed, closing balance)",
+      inventory: "Inventories"
+    },
     financials: [
       {
         year: 2021,
@@ -192,6 +223,7 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
         cogs: 97480,
         grossProfit: 66697,
         operatingIncome: 42481,
+        consolidatedNetProfit: 32562,
         netIncome: 32430,
         ebitda: 46546,
         totalAssets: 130759,
@@ -210,6 +242,7 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
         cogs: 114890,
         grossProfit: 76864,
         operatingIncome: 48453,
+        consolidatedNetProfit: 38449,
         netIncome: 38327,
         ebitda: 53057,
         totalAssets: 141514,
@@ -228,6 +261,7 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
         cogs: 136410,
         grossProfit: 89048,
         operatingIncome: 54237,
+        consolidatedNetProfit: 42303,
         netIncome: 42147,
         ebitda: 59259,
         totalAssets: 143651,
@@ -246,6 +280,7 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
         cogs: 143820,
         grossProfit: 97073,
         operatingIncome: 59311,
+        consolidatedNetProfit: 46099,
         netIncome: 45908,
         ebitda: 64296,
         totalAssets: 146449,
@@ -264,6 +299,7 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
         cogs: 153190,
         grossProfit: 102134,
         operatingIncome: 62165,
+        consolidatedNetProfit: 48797,
         netIncome: 48553,
         ebitda: 67410,
         totalAssets: 158920,
@@ -334,8 +370,17 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
     name: "The Boeing Company",
     sector: "Aerospace & Defense",
     cik: "0000012927",
+    basis: "Consolidated",
+    verificationTier: "AUDITED_ANNUAL_REPORT",
     currency: "USD",
     unitLabel: "Millions",
+    lineItems: {
+      revenue: "Total revenues (GAAP)",
+      ebitda: "Operating earnings + D&A",
+      ownerProfit: "Net loss attributable to Boeing shareholders",
+      receivables: "Accounts receivable, net (Closing)",
+      inventory: "Inventories (Closing)"
+    },
     financials: [
       {
         year: 2021,
@@ -489,8 +534,17 @@ export const COMPANY_CORPUS: Record<string, CompanyDossier> = {
     name: "NVIDIA Corporation",
     sector: "Semiconductors & AI Infrastructure",
     cik: "0001045810",
+    basis: "Consolidated",
+    verificationTier: "AUDITED_ANNUAL_REPORT",
     currency: "USD",
     unitLabel: "Millions",
+    lineItems: {
+      revenue: "Revenue (GAAP Consolidated)",
+      ebitda: "Operating income + D&A",
+      ownerProfit: "Net income (GAAP)",
+      receivables: "Accounts receivable, net (Closing)",
+      inventory: "Inventories (Closing)"
+    },
     financials: [
       {
         year: 2021,
@@ -649,9 +703,13 @@ function buildLiveEntities(
   const fmt = (v: number) =>
     currency === "INR"
       ? `₹${v.toLocaleString("en-IN")} Cr`
-      : `${(v / 1000).toFixed(1)}B`;
+      : `$${(v / 1000).toFixed(1)}B`;
 
-  const nodes: { id: string; label: string; type: "ENTITY" | "METRIC" | "RISK" | "FILING" }[] = [
+  const nodes: {
+    id: string;
+    label: string;
+    type: "ENTITY" | "METRIC" | "RISK" | "FILING";
+  }[] = [
     { id: ticker, label: companyName, type: "ENTITY" },
     { id: "EXCH", label: exchangeLabel, type: "FILING" },
     { id: "REV", label: `Rev ${fmt(latest.revenue)}`, type: "METRIC" },
@@ -684,6 +742,7 @@ function buildLiveEntities(
 
   return { nodes, edges };
 }
+
 interface SecFactItem {
   val: number;
   accn: string;
@@ -888,18 +947,34 @@ async function fetchLiveSecDossier(
     });
 
     const latest = financials[financials.length - 1];
+    const ticker = matched.ticker.toUpperCase();
 
     return {
-      ticker: matched.ticker.toUpperCase(),
+      ticker,
       name: factsJson.entityName || matched.title,
       sector: "SEC EDGAR Live XBRL Issuer",
       cik,
+      basis: "Consolidated",
+      verificationTier: "LIVE_SEC_XBRL",
       currency: "USD",
       unitLabel: "Millions",
+      lineItems: {
+        revenue: "us-gaap:Revenues / RevenueFromContractWithCustomer",
+        ebitda: "us-gaap:OperatingIncomeLoss + D&A",
+        ownerProfit: "us-gaap:NetIncomeLoss",
+        receivables: "us-gaap:AccountsReceivableNetCurrent (Closing)",
+        inventory: "us-gaap:InventoryNet (Closing)"
+      },
       financials,
       commentary: [],
       riskFactors: [],
-      entities: buildLiveEntities(matched.ticker.toUpperCase(), matched.title, `SEC CIK ${cik}`, latest, "USD")
+      entities: buildLiveEntities(
+        ticker,
+        matched.title,
+        `SEC CIK ${cik}`,
+        latest,
+        "USD"
+      )
     };
   } catch {
     return null;
@@ -972,9 +1047,9 @@ async function fetchLiveIndianDossier(
           operatingCashFlow: toUnit(r.operatingCashFlow),
           receivables: toUnit(r.accountsReceivable ?? r.receivables),
           inventory: toUnit(r.inventory),
-          sourceDoc: `${symbol}_FY${yr}.nse`,
+          sourceDoc: `${symbol}_FY${yr}.feed`,
           pageRef: `FY${String(yr).slice(-2)}`,
-          tableRef: "NSE/BSE Audited Annual TimeSeries"
+          tableRef: "Consolidated Exchange TimeSeries (Unverified Prose)"
         };
       });
 
@@ -990,12 +1065,27 @@ async function fetchLiveIndianDossier(
           ? "NSE India Listed Issuer"
           : "BSE India Listed Issuer",
         cik: symbol,
+        basis: "Consolidated",
+        verificationTier: "LIVE_EXCHANGE_FEED",
         currency,
         unitLabel: currency === "INR" ? "Crores" : "Millions",
+        lineItems: {
+          revenue: "Total Revenue / Revenue from Operations (Feed)",
+          ebitda: "EBITDA / Normalized EBITDA (Feed)",
+          ownerProfit: "Net Income Common Stockholders (Feed)",
+          receivables: "Accounts Receivable (Closing balance)",
+          inventory: "Inventory (Closing balance)"
+        },
         financials,
         commentary: [],
         riskFactors: [],
-        entities: buildLiveEntities(baseTicker, companyName, symbol.endsWith(".NS") ? "NSE India" : "BSE India", latest, currency)
+        entities: buildLiveEntities(
+          baseTicker,
+          companyName,
+          symbol.endsWith(".NS") ? "NSE India" : "BSE India",
+          latest,
+          currency
+        )
       };
     } catch {
       continue;

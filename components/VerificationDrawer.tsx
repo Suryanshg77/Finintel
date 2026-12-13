@@ -1,8 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FileSearch, HelpCircle, Network } from "lucide-react";
-import { KnowledgeEdge, KnowledgeNode, VerifiedFinding } from "@/lib/types";
+import {
+  FileSearch,
+  HelpCircle,
+  Network,
+  TableProperties
+} from "lucide-react";
+import {
+  FindingCategory,
+  KnowledgeEdge,
+  KnowledgeNode,
+  VerifiedFinding
+} from "@/lib/types";
 
 interface VerificationDrawerProps {
   findings: VerifiedFinding[];
@@ -20,12 +30,23 @@ export default function VerificationDrawer({
   const [selectedFinding, setSelectedFinding] =
     useState<VerifiedFinding | null>(findings[0] || null);
   const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
+  const [flashInspector, setFlashInspector] = useState<boolean>(false);
 
   useEffect(() => {
     setSelectedFinding(findings[0] || null);
     setFilter("ALL");
     setActiveNodeId(null);
   }, [findings, entities]);
+
+  const inspectCitation = (
+    e: React.MouseEvent,
+    item: VerifiedFinding
+  ) => {
+    e.stopPropagation();
+    setSelectedFinding(item);
+    setFlashInspector(true);
+    setTimeout(() => setFlashInspector(false), 700);
+  };
 
   const visible =
     filter === "ALL"
@@ -61,11 +82,13 @@ export default function VerificationDrawer({
     }
   };
 
-  const badgeStyle = (cat: VerifiedFinding["category"]) => {
+  const badgeStyle = (cat: FindingCategory) => {
     switch (cat) {
-      case "CONTRADICTION":
+      case "NUMERICAL_INCONSISTENCY":
         return "bg-rose-500/15 text-rose-400 border-rose-500/30";
-      case "ANOMALY":
+      case "NARRATIVE_DIVERGENCE":
+        return "bg-purple-500/15 text-purple-300 border-purple-500/30";
+      case "FINANCIAL_ANOMALY":
         return "bg-amber-500/15 text-amber-400 border-amber-500/30";
       case "VERIFIED_CLAIM":
         return "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
@@ -76,36 +99,39 @@ export default function VerificationDrawer({
 
   const activeNode = activeNodeId ? nodeMap.get(activeNodeId) : null;
 
+  const tabs: { key: string; label: string }[] = [
+    { key: "ALL", label: "ALL" },
+    { key: "NUMERICAL_INCONSISTENCY", label: "INCONSISTENCY" },
+    { key: "NARRATIVE_DIVERGENCE", label: "DIVERGENCE" },
+    { key: "FINANCIAL_ANOMALY", label: "ANOMALY" },
+    { key: "VERIFIED_CLAIM", label: "VERIFIED" },
+    { key: "RISK_FACTOR", label: "RISK" }
+  ];
+
   return (
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
       <div className="xl:col-span-2 bg-panel border border-border rounded-lg p-4 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Evidence Verification & Contradiction Audit
+              Evidence Verification & Audit Taxonomy
             </h3>
             <p className="text-[11px] text-slate-500">
-              Every claim is cross-checked against audited statements
+              Separates verified accounting facts from analytical interpretations
             </p>
           </div>
-          <div className="flex gap-1.5 text-[11px] flex-wrap">
-            {[
-              "ALL",
-              "CONTRADICTION",
-              "ANOMALY",
-              "VERIFIED_CLAIM",
-              "RISK_FACTOR"
-            ].map((tab) => (
+          <div className="flex gap-1.5 text-[10px] flex-wrap">
+            {tabs.map((tab) => (
               <button
-                key={tab}
-                onClick={() => setFilter(tab)}
-                className={`px-2.5 py-1 rounded border transition ${
-                  filter === tab
+                key={tab.key}
+                onClick={() => setFilter(tab.key)}
+                className={`px-2 py-1 rounded border transition ${
+                  filter === tab.key
                     ? "bg-blue-600/20 border-blue-500/50 text-white"
                     : "bg-obsidian border-border text-slate-400 hover:text-slate-200"
                 }`}
               >
-                {tab.replace("_", " ")}
+                {tab.label}
               </button>
             ))}
           </div>
@@ -122,31 +148,43 @@ export default function VerificationDrawer({
                   : "bg-obsidian/70 border-border hover:border-slate-700"
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={`text-[10px] font-semibold px-2 py-0.5 rounded border ${badgeStyle(
                       item.category
                     )}`}
                   >
-                    {item.category.replace("_", " ")}
+                    {item.category.replace(/_/g, " ")}
+                  </span>
+                  <span
+                    className={`text-[9px] font-mono px-1.5 py-0.5 rounded border ${
+                      item.evidenceType === "VERIFIED_FACT"
+                        ? "bg-slate-800/80 text-emerald-300 border-slate-700"
+                        : "bg-slate-800/80 text-amber-300 border-slate-700"
+                    }`}
+                  >
+                    {item.evidenceType === "VERIFIED_FACT"
+                      ? "VERIFIED FACT"
+                      : "INTERPRETATION"}
                   </span>
                   <h4 className="text-sm font-medium text-white">
                     {item.title}
                   </h4>
                 </div>
-                <span className="text-[11px] font-mono text-slate-400 shrink-0">
-                  Conf: {(item.confidenceScore * 100).toFixed(0)}%
-                </span>
               </div>
               <p className="text-xs text-slate-300 mt-2 leading-relaxed">
                 {item.summary}
               </p>
               <div className="mt-2.5 pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 font-mono">
                 <span>Proof: {item.calculatedProof}</span>
-                <span className="text-blue-400">
+                <button
+                  type="button"
+                  onClick={(e) => inspectCitation(e, item)}
+                  className="text-blue-400 hover:text-blue-300 underline decoration-blue-500/40 underline-offset-2"
+                >
                   [{item.citation.document} · {item.citation.page}]
-                </span>
+                </button>
               </div>
             </div>
           ))}
@@ -155,42 +193,108 @@ export default function VerificationDrawer({
 
       <div className="space-y-4">
         {selectedFinding && (
-          <div className="bg-panel border border-border rounded-lg p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-400">
-              <FileSearch className="w-4 h-4" />
-              Source Grounding Inspector
+          <div
+            className={`bg-panel border rounded-lg p-4 space-y-3 transition ${
+              flashInspector ? "border-blue-400" : "border-border"
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-400">
+                <FileSearch className="w-4 h-4" />
+                Source Excerpt & Grounding
+              </div>
+              <span className="text-[10px] font-mono text-slate-500">
+                {selectedFinding.citation.page}
+              </span>
             </div>
+
             <div className="text-sm font-medium text-white">
               {selectedFinding.title}
             </div>
+
             <div className="bg-obsidian border border-border rounded p-3 space-y-2 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Document:</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-slate-500">Filing:</span>
                 <span className="font-mono text-slate-200">
                   {selectedFinding.citation.document}
                 </span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-slate-500">Page Anchor:</span>
                 <span className="font-mono text-blue-400">
                   {selectedFinding.citation.page}
                 </span>
               </div>
               {selectedFinding.citation.table && (
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Table:</span>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-500">Schedule:</span>
                   <span className="text-slate-300 text-right">
                     {selectedFinding.citation.table}
                   </span>
                 </div>
               )}
+              {selectedFinding.citation.lineItem && (
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-500">Line Item:</span>
+                  <span className="text-emerald-300 text-right font-mono text-[11px]">
+                    {selectedFinding.citation.lineItem}
+                  </span>
+                </div>
+              )}
+
+              {selectedFinding.citation.excerptRows &&
+                selectedFinding.citation.excerptRows.length > 0 && (
+                  <div className="pt-2 border-t border-border space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-400">
+                      <TableProperties className="w-3 h-3 text-blue-400" />
+                      Extracted Schedule Excerpt
+                    </div>
+                    <div className="rounded border border-border/80 overflow-hidden">
+                      {selectedFinding.citation.excerptRows.map((row, rIdx) => (
+                        <div
+                          key={rIdx}
+                          className={`flex items-center justify-between px-2.5 py-1.5 text-[11px] ${
+                            row.highlight
+                              ? "bg-blue-600/15 text-white border-l-2 border-blue-400"
+                              : "bg-panel/60 text-slate-400"
+                          }`}
+                        >
+                          <span className="truncate pr-2">{row.label}</span>
+                          <span className="font-mono shrink-0">{row.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
               <div className="pt-2 border-t border-border">
                 <span className="text-slate-500 block mb-1">
                   Verification Formula:
                 </span>
-                <code className="text-[11px] text-emerald-400 block bg-panel p-1.5 rounded">
+                <code className="text-[11px] text-emerald-400 block bg-panel p-1.5 rounded break-words">
                   {selectedFinding.formulaUsed}
                 </code>
+              </div>
+
+              <div className="pt-2 border-t border-border space-y-1 text-[10px] font-mono">
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Source Grounding:</span>
+                  <span className="text-slate-200">
+                    {selectedFinding.confidenceDimensions.sourceGrounding}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Arithmetic Proof:</span>
+                  <span className="text-emerald-400">
+                    {selectedFinding.confidenceDimensions.arithmeticProof}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Basis Alignment:</span>
+                  <span className="text-blue-300">
+                    {selectedFinding.confidenceDimensions.basisAlignment}
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -205,7 +309,7 @@ export default function VerificationDrawer({
                 <HelpCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-semibold block text-amber-300">
-                    Uncertainty Bound
+                    Methodology & Scope Context
                   </span>
                   {selectedFinding.uncertaintyNote}
                 </div>

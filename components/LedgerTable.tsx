@@ -1,11 +1,13 @@
 "use client";
 
-import { AnnualMetric } from "@/lib/types";
+import { AnnualMetric, LineItemMap } from "@/lib/types";
 
 interface LedgerTableProps {
   financials: AnnualMetric[];
   currency: string;
   unitLabel: string;
+  basis: string;
+  lineItems: LineItemMap;
   ratios: {
     year: number;
     grossMargin: number;
@@ -20,69 +22,104 @@ export default function LedgerTable({
   financials,
   currency,
   unitLabel,
+  basis,
+  lineItems,
   ratios
 }: LedgerTableProps) {
   const locale = currency === "INR" ? "en-IN" : "en-US";
   const unitSuffix = currency === "INR" ? "₹ Cr" : "$M";
   const fmt = (n: number) => n.toLocaleString(locale);
+  const hasGrossRev = financials.some((f) => f.grossRevenue !== undefined);
+  const hasConsolPat = financials.some(
+    (f) => f.consolidatedNetProfit !== undefined
+  );
 
   const rows = [
+    ...(hasGrossRev
+      ? [
+          {
+            label: `${lineItems.grossRevenue || "Value of sales and services"} (${unitSuffix})`,
+            values: financials.map((f) =>
+              f.grossRevenue !== undefined ? fmt(f.grossRevenue) : "—"
+            )
+          }
+        ]
+      : []),
     {
-      label: `Revenue (${unitSuffix})`,
+      label: `${lineItems.revenue} (${unitSuffix})`,
       values: financials.map((f) => fmt(f.revenue))
     },
     {
-      label: `Cost of Goods Sold (${unitSuffix})`,
-      values: financials.map((f) => fmt(f.cogs))
+      label: `${lineItems.ebitda} (${unitSuffix})`,
+      values: financials.map((f) => fmt(f.ebitda))
     },
     {
-      label: `Gross Profit (${unitSuffix})`,
-      values: financials.map((f) => fmt(f.grossProfit))
-    },
-    {
-      label: `Operating Income (${unitSuffix})`,
+      label: `Operating Profit / EBIT (${unitSuffix})`,
       values: financials.map((f) => fmt(f.operatingIncome))
     },
+    ...(hasConsolPat
+      ? [
+          {
+            label: `${lineItems.consolidatedProfit || "Consolidated profit for the year"} (${unitSuffix})`,
+            values: financials.map((f) =>
+              f.consolidatedNetProfit !== undefined
+                ? fmt(f.consolidatedNetProfit)
+                : "—"
+            )
+          }
+        ]
+      : []),
     {
-      label: `Net Income (${unitSuffix})`,
+      label: `${lineItems.ownerProfit} (${unitSuffix})`,
       values: financials.map((f) => fmt(f.netIncome))
     },
     {
-      label: `Operating Cash Flow (${unitSuffix})`,
+      label: `Net Cash from Operating Activities (${unitSuffix})`,
       values: financials.map((f) => fmt(f.operatingCashFlow))
     },
     {
-      label: `Ending Inventory (${unitSuffix})`,
+      label: `${lineItems.receivables} (${unitSuffix})`,
+      values: financials.map((f) => fmt(f.receivables))
+    },
+    {
+      label: `${lineItems.inventory} (${unitSuffix})`,
       values: financials.map((f) => fmt(f.inventory))
     },
     {
-      label: "Gross Margin (%)",
-      values: ratios.map((r) => `${r.grossMargin}%`)
+      label: "Operating Margin (% of Rev from Ops)",
+      values: ratios.map((r) => `${r.operatingMargin}%`)
     },
     {
-      label: "DSO (Days)",
+      label: "Closing DSO (Closing AR / Rev from Ops × 365)",
       values: ratios.map((r) => `${r.dso}d`)
     }
   ];
 
   return (
     <div className="bg-panel border border-border rounded-lg overflow-hidden">
-      <div className="px-4 py-3 border-b border-border flex items-center justify-between">
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-          Normalized 5-Year Financial Ledger & Ratios ({currency} in {unitLabel})
-        </h3>
+      <div className="px-4 py-3 border-b border-border flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            Reconciled 5-Year Financial Ledger ({currency} in {unitLabel})
+          </h3>
+          <span className="text-[10px] px-2 py-0.5 rounded bg-blue-600/15 text-blue-300 border border-blue-500/30 font-mono">
+            {basis}
+          </span>
+        </div>
         <span className="text-[11px] text-slate-500">
-          Audited Annual Filings
+          Exact Line-Item Mapping · Annual Statements
         </span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="border-b border-border bg-obsidian/50 text-slate-400">
-              <th className="py-2.5 px-4 font-medium">METRIC</th>
+              <th className="py-2.5 px-4 font-medium">
+                ANNUAL REPORT LINE ITEM
+              </th>
               {financials.map((f) => (
                 <th key={f.year} className="py-2.5 px-4 font-medium text-right">
-                  <div>{f.year}</div>
+                  <div>FY{f.year}</div>
                   <div className="text-[10px] font-normal text-slate-500">
                     {f.pageRef}
                   </div>

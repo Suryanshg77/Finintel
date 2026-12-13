@@ -53,6 +53,17 @@ export default function DashboardPage() {
     URL.revokeObjectURL(url);
   };
 
+  const tierLabel = (tier: string) => {
+    switch (tier) {
+      case "AUDITED_ANNUAL_REPORT":
+        return "Audited Annual Report";
+      case "LIVE_SEC_XBRL":
+        return "SEC EDGAR XBRL (Unparsed Prose)";
+      default:
+        return "Live Exchange Feed (Unverified Prose)";
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
       <Sidebar
@@ -85,21 +96,23 @@ export default function DashboardPage() {
             <>
               <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
                 <div>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="px-2 py-0.5 text-xs font-mono font-bold bg-blue-600/20 text-blue-400 border border-blue-500/40 rounded">
                       {data.dossier.ticker}
                     </span>
                     <h1 className="text-lg font-semibold text-white">
                       {data.dossier.name}
                     </h1>
+                    <span className="px-2 py-0.5 text-[10px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 rounded">
+                      {data.dossier.basis} · {tierLabel(data.dossier.verificationTier)}
+                    </span>
                     <span className="text-xs text-slate-500">
                       {data.dossier.cik}
                     </span>
                   </div>
                   <p className="text-xs text-slate-400 mt-1">
-                    {data.dossier.sector} · 5-Year Audited Longitudinal
-                    Verification ({data.dossier.currency} in{" "}
-                    {data.dossier.unitLabel})
+                    {data.dossier.sector} · 5-Year Longitudinal Verification (
+                    {data.dossier.currency} in {data.dossier.unitLabel})
                   </p>
                 </div>
 
@@ -119,6 +132,8 @@ export default function DashboardPage() {
                   data.dossier.financials[data.dossier.financials.length - 1]
                 }
                 currency={data.dossier.currency}
+                basis={data.dossier.basis}
+                lineItems={data.dossier.lineItems}
                 latestRatio={data.ratios[data.ratios.length - 1]}
               />
 
@@ -137,6 +152,8 @@ export default function DashboardPage() {
                 financials={data.dossier.financials}
                 currency={data.dossier.currency}
                 unitLabel={data.dossier.unitLabel}
+                basis={data.dossier.basis}
+                lineItems={data.dossier.lineItems}
                 ratios={data.ratios}
               />
 

@@ -1,9 +1,21 @@
+export interface LineItemMap {
+  revenue: string;
+  grossRevenue?: string;
+  ebitda: string;
+  consolidatedProfit?: string;
+  ownerProfit: string;
+  receivables: string;
+  inventory: string;
+}
+
 export interface AnnualMetric {
   year: number;
+  grossRevenue?: number;
   revenue: number;
   cogs: number;
   grossProfit: number;
   operatingIncome: number;
+  consolidatedNetProfit?: number;
   netIncome: number;
   ebitda: number;
   totalAssets: number;
@@ -27,9 +39,17 @@ export interface CommentaryClaim {
   pageRef: string;
 }
 
+export type FindingCategory =
+  | "NUMERICAL_INCONSISTENCY"
+  | "NARRATIVE_DIVERGENCE"
+  | "FINANCIAL_ANOMALY"
+  | "VERIFIED_CLAIM"
+  | "RISK_FACTOR";
+
 export interface VerifiedFinding {
   id: string;
-  category: "CONTRADICTION" | "ANOMALY" | "VERIFIED_CLAIM" | "RISK_FACTOR";
+  category: FindingCategory;
+  evidenceType: "VERIFIED_FACT" | "ANALYTICAL_INTERPRETATION";
   severity: "HIGH" | "MEDIUM" | "LOW";
   title: string;
   summary: string;
@@ -39,9 +59,15 @@ export interface VerifiedFinding {
     document: string;
     page: string;
     table?: string;
+    lineItem?: string;
     verbatimQuote?: string;
+    excerptRows?: { label: string; value: string; highlight?: boolean }[];
   };
-  confidenceScore: number;
+  confidenceDimensions: {
+    sourceGrounding: "AUDITED_TABLE_ROW" | "XBRL_SCHEMA_TAG" | "QUALITATIVE_DISCLOSURE";
+    arithmeticProof: "DETERMINISTIC_MATCH" | "NON_QUANTIFIED";
+    basisAlignment: "CONSOLIDATED_EXACT" | "SEGMENT_VS_CONSOLIDATED";
+  };
   uncertaintyNote?: string;
 }
 
@@ -62,8 +88,11 @@ export interface CompanyDossier {
   name: string;
   sector: string;
   cik: string;
+  basis: "Consolidated" | "Standalone";
+  verificationTier: "AUDITED_ANNUAL_REPORT" | "LIVE_SEC_XBRL" | "LIVE_EXCHANGE_FEED";
   currency: string;
   unitLabel: string;
+  lineItems: LineItemMap;
   financials: AnnualMetric[];
   commentary: CommentaryClaim[];
   riskFactors: { title: string; detail: string; doc: string; page: string }[];
